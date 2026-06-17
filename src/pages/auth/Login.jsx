@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 import toast from "react-hot-toast";
 
-import { Leaf, Mail, Lock, ShieldCheck, ArrowRight, Loader2 } from "lucide-react";
+import { Leaf, Mail, Lock, ShieldCheck, ArrowRight, Loader2, Eye, EyeOff } from "lucide-react";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -16,6 +16,7 @@ const Login = () => {
     password: "",
   });
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -65,13 +66,13 @@ const Login = () => {
 
           <form onSubmit={handleSubmit} className="space-y-8">
             <div className="space-y-2">
-              <label className="block text-[10px] font-black text-slate-600 uppercase tracking-[0.2em] ml-1">Identity Mail</label>
+              <label className="block text-[10px] font-black text-slate-600 uppercase tracking-[0.2em] ml-1">Username</label>
               <div className="relative group">
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 group-focus-within:text-emerald-500 transition-colors" size={18} />
                 <input
-                  type="email"
+                  type="text"
                   name="email"
-                  placeholder="admin@agroerp.com"
+                  placeholder="admin"
                   value={formData.email}
                   onChange={handleChange}
                   className="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all bg-slate-50/50 text-sm font-medium text-slate-800 placeholder:text-slate-400"
@@ -85,25 +86,22 @@ const Login = () => {
               <div className="relative group">
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 group-focus-within:text-emerald-500 transition-colors" size={18} />
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   name="password"
                   placeholder="••••••••"
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all bg-slate-50/50 text-sm font-medium text-slate-800 placeholder:text-slate-400"
+                  className="w-full pl-12 pr-12 py-3.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all bg-slate-50/50 text-sm font-medium text-slate-800 placeholder:text-slate-400"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-600 transition-colors"
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
               </div>
-            </div>
-
-            <div className="flex items-center justify-between py-2">
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded border-2 border-emerald-500 flex items-center justify-center">
-                  <div className="w-2 h-2 bg-emerald-500 rounded-sm"></div>
-                </div>
-                <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest">Maintain Link</span>
-              </div>
-              <button type="button" className="text-[10px] font-black text-emerald-600 uppercase tracking-widest hover:text-emerald-700 transition-colors">Recover Protocol</button>
             </div>
 
             <button
@@ -122,18 +120,6 @@ const Login = () => {
             </button>
           </form>
 
-          <div className="mt-10 pt-8 border-t border-slate-100 text-center">
-            <p className="text-xs font-bold text-slate-600 uppercase tracking-widest">
-              No authorized identity?
-              <button
-                type="button"
-                onClick={() => navigate("/register")}
-                className="ml-3 text-emerald-600 hover:text-emerald-700 transition-colors font-black underline decoration-2 underline-offset-4"
-              >
-                Request Registration
-              </button>
-            </p>
-          </div>
         </div>
 
         {/* Footer Audit */}
